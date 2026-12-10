@@ -1,1 +1,17 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fédération Internationale de Morpion — Portail</title></head><body><h1>Fédération Internationale de Morpion</h1></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fédération Internationale de Morpion — Portail</title>
+</head>
+<body>
+  <p id="loading" style="font-family:sans-serif;text-align:center;margin-top:20vh">Chargement du portail FIM…</p>
+  <script>
+    fetch("https://raw.githubusercontent.com/elmexicanofrite-ops/FIM/aad454e88e0ec124e7ae36a1bf0b0ef229e1359d/index.html")
+      .then(r => { if (!r.ok) throw new Error("Impossible de charger le site (“ + r.status + ")"); return r.text(); })
+      .then(html => { document.open(); document.write(html); document.close(); })
+      .catch(e => { document.getElementById("loading").textContent = e.message; });
+  </script>
+</body>
+</html>
